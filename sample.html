@@ -105,6 +105,7 @@
       <div>
         <h2 id="create-title">What’s your story?</h2>
         <p>Tell us who it’s for and share a few memories. We’ll turn them into a song.</p>
+        <p><strong>$24.99 limited-time offer</strong><br>Emailed within 24 hours after we receive your story and payment.</p>
         <a class="pill light" href="./#order">Create My Song →</a>
       </div>
     </section>
@@ -113,5 +114,15 @@
     <a class="brand" href="./"><span class="note" aria-hidden="true">♪</span> Story <b>to</b> Song</a>
     <a href="mailto:story2songstudio@gmail.com">story2songstudio@gmail.com</a>
   </footer>
+  <script>
+    const players = document.querySelectorAll('.track audio');
+    for (const player of players) {
+      player.addEventListener('play', () => {
+        for (const other of players) {
+          if (other !== player && !other.paused) other.pause();
+        }
+      });
+    }
+  </script>
 </body>
 </html>
