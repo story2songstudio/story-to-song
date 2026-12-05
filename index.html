@@ -70,15 +70,19 @@
 <label><input type="checkbox" name="Music style" value="Pop"><span>Pop</span></label>
 <label><input type="checkbox" name="Music style" value="Acoustic / Singer-songwriter"><span>Acoustic / Singer-songwriter</span></label>
 <label><input type="checkbox" name="Music style" value="Rock"><span>Rock</span></label>
-<label><input type="checkbox" name="Music style" value="R&amp;B / Soul"><span>R&amp;B / Soul</span></label>
+<label><input type="checkbox" name="Music style" value="R&amp;B"><span>R&amp;B</span></label>
 <label><input type="checkbox" name="Music style" value="Christian / Inspirational"><span>Christian / Inspirational</span></label>
 <label><input type="checkbox" name="Music style" value="Folk"><span>Folk</span></label>
-<label><input type="checkbox" name="Music style" value="Jazz / Blues"><span>Jazz / Blues</span></label>
+<label><input type="checkbox" name="Music style" value="Jazz"><span>Jazz</span></label>
+<label><input type="checkbox" name="Music style" value="Blues"><span>Blues</span></label>
 <label><input type="checkbox" name="Music style" value="Latin"><span>Latin</span></label>
-<label><input type="checkbox" name="Music style" value="Soul / Funk"><span>Soul / Funk</span></label>
+<label><input type="checkbox" name="Music style" value="Soul"><span>Soul</span></label>
+<label><input type="checkbox" name="Music style" value="Funk"><span>Funk</span></label>
+<label><input type="checkbox" name="Music style" value="Hip-Hop / Rap"><span>Hip-Hop / Rap</span></label>
 <label><input type="checkbox" name="Music style" value="Other"><span>Other</span></label>
 </div>
 </fieldset>
+<label id="latinMusicStyleField" class="full" hidden>Latin sound (optional)<input id="latinMusicStyle" name="Latin sound" disabled placeholder="Example: salsa, bachata, reggaeton, or surprise me"></label>
 <label id="otherMusicStyleField" class="full" hidden>Please describe the music style *<input id="otherMusicStyle" name="Other style requests" disabled placeholder="Example: bluegrass, rap, jazz, or a country-rock mix"></label>
 <label>Song mood<select name="Mood"><option>Heartfelt & emotional</option><option>Happy & uplifting</option><option>Romantic</option><option>Fun & playful</option><option>Hopeful & inspirational</option><option>Gentle & reflective</option></select></label>
 <div class="form-section-heading full"><span>3</span><h3>Personal touches</h3></div>
@@ -104,7 +108,7 @@
 <section id="faq" class="section"><div class="section-head"><div class="eyebrow">A LITTLE MORE INFORMATION</div><h2>Frequently asked questions</h2><p>Everything you need to know before we turn your story into a song.</p></div><div style="max-width:900px;margin:auto"><details style="background:#faf5f8;border-radius:16px;padding:20px;margin-bottom:14px"><summary style="cursor:pointer;font-weight:700;line-height:1.5">How much does a personalized song cost?</summary><p style="line-height:1.7;color:#625d6d;margin-bottom:0">For a limited time, a personalized song costs $24.99. One change is included when requested within 5 days of receiving your song.</p></details>
 <details style="background:#faf5f8;border-radius:16px;padding:20px;margin-bottom:14px"><summary style="cursor:pointer;font-weight:700;line-height:1.5">How long does it take to receive my song?</summary><p style="line-height:1.7;color:#625d6d;margin-bottom:0">You’ll receive your personalized song by email within 24 hours after payment and submission of your story.</p></details>
 <details style="background:#faf5f8;border-radius:16px;padding:20px;margin-bottom:14px"><summary style="cursor:pointer;font-weight:700;line-height:1.5">What details should I include in my story?</summary><p style="line-height:1.7;color:#625d6d;margin-bottom:0">The more details you share, the more personalized your song will be! Include names, favorite memories, inside jokes, personality traits, and anything that makes the person or occasion special.</p></details>
-<details style="background:#faf5f8;border-radius:16px;padding:20px;margin-bottom:14px"><summary style="cursor:pointer;font-weight:700;line-height:1.5">What music styles can I choose?</summary><p style="line-height:1.7;color:#625d6d;margin-bottom:0">Choose one or mix up to 2 styles: country, pop, acoustic / singer-songwriter, rock, R&B / soul, Christian / inspirational, folk, jazz / blues, Latin, or soul / funk. You can also select “Surprise me” or “Other” and tell us the style you have in mind.</p></details>
+<details style="background:#faf5f8;border-radius:16px;padding:20px;margin-bottom:14px"><summary style="cursor:pointer;font-weight:700;line-height:1.5">What music styles can I choose?</summary><p style="line-height:1.7;color:#625d6d;margin-bottom:0">Choose one or mix up to 2 styles: country, pop, acoustic / singer-songwriter, rock, R&B, soul, funk, hip-hop / rap, Christian / inspirational, folk, jazz, blues, or Latin. You can also select “Surprise me” or “Other” and tell us the style you have in mind.</p></details>
 <details style="background:#faf5f8;border-radius:16px;padding:20px;margin-bottom:14px"><summary style="cursor:pointer;font-weight:700;line-height:1.5">Can you make funny songs?</summary><p style="line-height:1.7;color:#625d6d;margin-bottom:0">Yes! We can create heartfelt, funny, uplifting, or playful songs to fit the person and occasion.</p></details>
 <details style="background:#faf5f8;border-radius:16px;padding:20px;margin-bottom:14px"><summary style="cursor:pointer;font-weight:700;line-height:1.5">What occasions can I order a song for?</summary><p style="line-height:1.7;color:#625d6d;margin-bottom:0">Birthdays, weddings, anniversaries, memorials, holidays, family celebrations, or just because.</p></details>
 <details style="background:#faf5f8;border-radius:16px;padding:20px;margin-bottom:14px"><summary style="cursor:pointer;font-weight:700;line-height:1.5">How will I receive my song?</summary><p style="line-height:1.7;color:#625d6d;margin-bottom:0">We’ll email you an MP3 file you can download, keep, and share.</p></details>
@@ -161,6 +165,11 @@
     const lines = [];
     const payload = {};
     data.set('Music style', data.getAll('Music style').join(', ') || 'Surprise me');
+    const latinSound = data.get('Latin sound');
+    if (latinSound && String(latinSound).trim()) {
+      data.set('Music style', data.get('Music style') + ' (Latin sound: ' + String(latinSound).trim() + ')');
+    }
+    data.delete('Latin sound');
     for (const [name, value] of data.entries()) {
       if (name.startsWith('_')) continue;
       payload[name] = value;
@@ -219,6 +228,12 @@
     field.style.display = isOther ? '' : 'none';
     input.disabled = !isOther;
     input.required = isOther;
+    const latinField = document.getElementById('latinMusicStyleField');
+    const latinInput = document.getElementById('latinMusicStyle');
+    const isLatin = Array.from(style.querySelectorAll('input:checked')).some(option => option.value === 'Latin');
+    latinField.hidden = !isLatin;
+    latinField.style.display = isLatin ? '' : 'none';
+    latinInput.disabled = !isLatin;
     const options = Array.from(style.querySelectorAll('input[type="checkbox"]'));
     const atLimit = options.filter(option => option.checked && option.value !== 'Surprise me').length >= 2;
     options.forEach(option => {
