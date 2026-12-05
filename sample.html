@@ -1,26 +1,117 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Listen to a Personalized Song Sample | Story to Song</title>
-<meta name="description" content="Listen to Still the One I Choose, a personalized song from Story to Song. Hear one example, then see how your own memories can become a custom song.">
-<link rel="canonical" href="https://story-to-song-1.vercel.app/sample.html">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Listen to Personalized Song Examples | Story to Song</title>
+  <meta name="description" content="Listen to personalized song examples for Christmas, kids’ birthdays, weddings, anniversaries, and memorials from Story to Song.">
+  <link rel="canonical" href="https://story-to-song-1.vercel.app/sample.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20261020-mobile">
+  <style>
+    .song-examples {max-width:1140px;margin:auto;padding:clamp(36px,6vw,80px) clamp(18px,5vw,44px)}
+    .example-intro {text-align:center;max-width:660px;margin:0 auto 38px}
+    .example-intro h1,.track h2 {font-family:'Playfair Display',Georgia,serif}
+    .example-intro h1 {font-size:clamp(36px,6vw,64px);line-height:1.08;margin:0 0 14px}
+    .example-intro p:not(.eyebrow),.track-description {color:#625d6d;line-height:1.6}
+    .example-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+    .track {display:flex;flex-direction:column;min-width:0;background:#fff;border:1px solid #eedce8;border-radius:22px;padding:clamp(16px,3vw,28px);box-shadow:0 10px 32px #4433420d}
+    .track .eyebrow {margin:0 0 8px}
+    .track h2 {font-size:clamp(23px,3vw,30px);margin:0}
+    .track-description {margin:10px 0 18px}
+    .track audio {display:block;width:100%;margin-top:auto}
+    .track .text-link {align-self:flex-start;margin-top:14px}
+    @media(max-width:640px) {.example-grid {grid-template-columns:1fr}}
+  </style>
 </head>
-<body style="font-family:Arial,sans-serif;text-align:center;padding:40px;background:#fff7fb;">
-<h1>Listen to a Sample</h1>
-<h2>Still the One I Choose</h2>
-<p>A personalized Story to Song creation.</p>
-
-<audio controls style="width:100%;max-width:600px;">
-<source src="Still%20the%20one%20I%20Choose%20(1).mp3" type="audio/mpeg">
-Your browser does not support audio playback.
-</audio>
-
-<h2>Make a song from your own story</h2>
-<p>“Still the One I Choose” is one example of how a personal story can become a song. Every custom song starts with details you share: who it is for, the memories you want included, and the mood you would like the music to carry.</p>
-<p>Choose a music style that feels right, and Story to Song will shape your notes into original lyrics and a personalized recording. Songs can celebrate birthdays, weddings, anniversaries, memorials, family milestones, or any moment you want to remember.</p>
-<p><a href="index.html#order">Create your personalized song — $24.99 for a limited time</a></p>
-<p><a href="index.html">Back to Story to Song</a> · <a href="birthday-songs.html">Birthday song gifts</a></p>
+<body>
+  <header class="nav">
+    <a class="brand" href="./"><span class="note" aria-hidden="true">♪</span> Story <b>to</b> Song</a>
+    <nav aria-label="Main navigation"><a href="./">Home</a><a href="./#order" class="pill small">Create My Song</a></nav>
+  </header>
+  <main>
+    <section class="song-examples" aria-labelledby="examples-title">
+      <div class="example-intro">
+        <p class="eyebrow">REAL EXAMPLES FROM STORY TO SONG</p>
+        <h1 id="examples-title">Listen to Song Examples</h1>
+        <p>Hear what your memories could sound like, from a funny family Christmas song to a heartfelt tribute.</p>
+      </div>
+      <div class="example-grid">
+      <article class="track">
+        <p class="eyebrow">Christmas</p>
+        <h2>Santa Wants a Steak</h2>
+        <p class="track-description">A funny family Christmas song built around real holiday traditions.</p>
+        <audio controls preload="none" aria-label="Listen to Santa Wants a Steak">
+          <source src="/Santa%20Wants%20a%20Steak%20%F0%9F%8E%85%F0%9F%A5%A9.mp3" type="audio/mpeg">
+          <a href="/Santa%20Wants%20a%20Steak%20%F0%9F%8E%85%F0%9F%A5%A9.mp3">Open the audio for Santa Wants a Steak</a>
+        </audio>
+        <a class="text-link" href="christmas-songs.html">Explore christmas songs</a>
+      </article>
+      <article class="track">
+        <p class="eyebrow">Kids’ birthday</p>
+        <h2>Tuck &amp; Teagy</h2>
+        <p class="track-description">A birthday song made for two kids, with their nicknames in the spotlight.</p>
+        <audio controls preload="none" aria-label="Listen to Tuck &amp; Teagy">
+          <source src="kids-demo.mp3" type="audio/mpeg">
+          <a href="kids-demo.mp3">Open the audio for Tuck &amp; Teagy</a>
+        </audio>
+        <a class="text-link" href="kids-songs.html">Explore kids’ birthday songs</a>
+      </article>
+      <article class="track">
+        <p class="eyebrow">Birthday</p>
+        <h2>Cheers to Murlo</h2>
+        <p class="track-description">A birthday toast turned into a song.</p>
+        <audio controls preload="none" aria-label="Listen to Cheers to Murlo">
+          <source src="birthday-demo.mp3" type="audio/mpeg">
+          <a href="birthday-demo.mp3">Open the audio for Cheers to Murlo</a>
+        </audio>
+        <a class="text-link" href="birthday-songs.html">Explore birthday songs</a>
+      </article>
+      <article class="track">
+        <p class="eyebrow">Wedding</p>
+        <h2>Every Tomorrow With You</h2>
+        <p class="track-description">A wedding song about looking ahead to a life together.</p>
+        <audio controls preload="none" aria-label="Listen to Every Tomorrow With You">
+          <source src="every-tomorrow-with-you.mp3" type="audio/mpeg">
+          <a href="every-tomorrow-with-you.mp3">Open the audio for Every Tomorrow With You</a>
+        </audio>
+        <a class="text-link" href="wedding-songs.html">Explore wedding songs</a>
+      </article>
+      <article class="track">
+        <p class="eyebrow">Anniversary</p>
+        <h2>Still the One I Choose</h2>
+        <p class="track-description">A romantic song about choosing each other again and again.</p>
+        <audio controls preload="none" aria-label="Listen to Still the One I Choose">
+          <source src="Still%20the%20one%20I%20Choose%20(1).mp3" type="audio/mpeg">
+          <a href="Still%20the%20one%20I%20Choose%20(1).mp3">Open the audio for Still the One I Choose</a>
+        </audio>
+        <a class="text-link" href="anniversary-songs.html">Explore anniversary songs</a>
+      </article>
+      <article class="track">
+        <p class="eyebrow">Memorial</p>
+        <h2>Memorial Song Sample</h2>
+        <p class="track-description">A short example of a song made to remember someone you love.</p>
+        <audio controls preload="none" aria-label="Listen to Memorial Song Sample">
+          <source src="memorial-song-sample.mp3" type="audio/mpeg">
+          <a href="memorial-song-sample.mp3">Open the audio for Memorial Song Sample</a>
+        </audio>
+        <a class="text-link" href="memorial-songs.html">Explore memorial songs</a>
+      </article>
+      </div>
+    </section>
+    <section class="cta" aria-labelledby="create-title">
+      <div>
+        <h2 id="create-title">What’s your story?</h2>
+        <p>Tell us who it’s for and share a few memories. We’ll turn them into a song.</p>
+        <a class="pill light" href="./#order">Create My Song →</a>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <a class="brand" href="./"><span class="note" aria-hidden="true">♪</span> Story <b>to</b> Song</a>
+    <a href="mailto:story2songstudio@gmail.com">story2songstudio@gmail.com</a>
+  </footer>
 </body>
 </html>
