@@ -30,6 +30,7 @@
 .form .music-style-options label{display:flex;align-items:center;gap:10px;min-height:48px;padding:10px;border:1px solid #e9dde5;border-radius:10px;cursor:pointer}
 .form .music-style-options input{width:20px;height:20px;flex:0 0 20px;margin:0;padding:0;accent-color:var(--purple)}
 .music-style-options label:has(input:checked){background:#f3e6f8;border-color:#c693c5}
+.music-style-options label:has(input:disabled){opacity:.55;cursor:not-allowed}
 .music-style-options label:focus-within{outline:2px solid var(--purple);outline-offset:2px}
 @media(max-width:470px){.music-style-options{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -62,7 +63,7 @@
 <label>Name pronunciation<input name="Name pronunciation" placeholder="Example: Amani = ah-MAH-nee (optional)"></label>
 <fieldset class="music-styles full" id="musicStyles" aria-describedby="musicStyleHelp">
 <legend>Music styles</legend>
-<p id="musicStyleHelp">Pick one or more styles to create your mix, or choose “Surprise me.”</p>
+<p id="musicStyleHelp">Pick up to 2 styles to create your mix, or choose “Surprise me.”</p>
 <div class="music-style-options">
 <label><input type="checkbox" name="Music style" value="Surprise me" checked><span>Surprise me</span></label>
 <label><input type="checkbox" name="Music style" value="Country"><span>Country</span></label>
@@ -103,7 +104,7 @@
 <section id="faq" class="section"><div class="section-head"><div class="eyebrow">A LITTLE MORE INFORMATION</div><h2>Frequently asked questions</h2><p>Everything you need to know before we turn your story into a song.</p></div><div style="max-width:900px;margin:auto"><details style="background:#faf5f8;border-radius:16px;padding:20px;margin-bottom:14px"><summary style="cursor:pointer;font-weight:700;line-height:1.5">How much does a personalized song cost?</summary><p style="line-height:1.7;color:#625d6d;margin-bottom:0">For a limited time, a personalized song costs $24.99. One change is included when requested within 5 days of receiving your song.</p></details>
 <details style="background:#faf5f8;border-radius:16px;padding:20px;margin-bottom:14px"><summary style="cursor:pointer;font-weight:700;line-height:1.5">How long does it take to receive my song?</summary><p style="line-height:1.7;color:#625d6d;margin-bottom:0">You’ll receive your personalized song by email within 24 hours after payment and submission of your story.</p></details>
 <details style="background:#faf5f8;border-radius:16px;padding:20px;margin-bottom:14px"><summary style="cursor:pointer;font-weight:700;line-height:1.5">What details should I include in my story?</summary><p style="line-height:1.7;color:#625d6d;margin-bottom:0">The more details you share, the more personalized your song will be! Include names, favorite memories, inside jokes, personality traits, and anything that makes the person or occasion special.</p></details>
-<details style="background:#faf5f8;border-radius:16px;padding:20px;margin-bottom:14px"><summary style="cursor:pointer;font-weight:700;line-height:1.5">What music styles can I choose?</summary><p style="line-height:1.7;color:#625d6d;margin-bottom:0">Choose one or mix multiple styles: country, pop, acoustic / singer-songwriter, rock, R&B / soul, Christian / inspirational, folk, jazz / blues, Latin, or soul / funk. You can also select “Surprise me” or “Other” and tell us the style you have in mind.</p></details>
+<details style="background:#faf5f8;border-radius:16px;padding:20px;margin-bottom:14px"><summary style="cursor:pointer;font-weight:700;line-height:1.5">What music styles can I choose?</summary><p style="line-height:1.7;color:#625d6d;margin-bottom:0">Choose one or mix up to 2 styles: country, pop, acoustic / singer-songwriter, rock, R&B / soul, Christian / inspirational, folk, jazz / blues, Latin, or soul / funk. You can also select “Surprise me” or “Other” and tell us the style you have in mind.</p></details>
 <details style="background:#faf5f8;border-radius:16px;padding:20px;margin-bottom:14px"><summary style="cursor:pointer;font-weight:700;line-height:1.5">Can you make funny songs?</summary><p style="line-height:1.7;color:#625d6d;margin-bottom:0">Yes! We can create heartfelt, funny, uplifting, or playful songs to fit the person and occasion.</p></details>
 <details style="background:#faf5f8;border-radius:16px;padding:20px;margin-bottom:14px"><summary style="cursor:pointer;font-weight:700;line-height:1.5">What occasions can I order a song for?</summary><p style="line-height:1.7;color:#625d6d;margin-bottom:0">Birthdays, weddings, anniversaries, memorials, holidays, family celebrations, or just because.</p></details>
 <details style="background:#faf5f8;border-radius:16px;padding:20px;margin-bottom:14px"><summary style="cursor:pointer;font-weight:700;line-height:1.5">How will I receive my song?</summary><p style="line-height:1.7;color:#625d6d;margin-bottom:0">We’ll email you an MP3 file you can download, keep, and share.</p></details>
@@ -218,6 +219,11 @@
     field.style.display = isOther ? '' : 'none';
     input.disabled = !isOther;
     input.required = isOther;
+    const options = Array.from(style.querySelectorAll('input[type="checkbox"]'));
+    const atLimit = options.filter(option => option.checked && option.value !== 'Surprise me').length >= 2;
+    options.forEach(option => {
+      option.disabled = atLimit && !option.checked && option.value !== 'Surprise me';
+    });
   }
   style.addEventListener('change', function (event) {
     const changed = event.target;
@@ -228,6 +234,7 @@
       options.forEach(option => { if (option !== surprise) option.checked = false; });
     } else if (changed.checked) {
       surprise.checked = false;
+      if (options.filter(option => option.checked).length > 2) changed.checked = false;
     }
     if (!options.some(option => option.checked)) surprise.checked = true;
     updateOtherMusicStyle();
