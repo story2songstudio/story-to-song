@@ -38,6 +38,15 @@
 .music-style-options label:has(input:disabled){opacity:.55;cursor:not-allowed}
 .music-style-options label:focus-within{outline:2px solid var(--purple);outline-offset:2px}
 @media(max-width:470px){.music-style-options{grid-template-columns:minmax(0,1fr)}}
+.hero-action-group{display:flex;flex-wrap:wrap;align-items:center;gap:16px 20px;margin:24px 0 20px}
+.hero-action-group .actions{flex:0 0 auto;flex-direction:column;align-items:flex-start;gap:10px;margin:0}
+.hero-action-group .actions .text-link{font-size:14px}
+.hero-preview{flex:1 1 265px;min-width:0;max-width:365px;padding:12px 14px;border:1px solid #ead9e5;border-radius:16px;background:#fffdfb;text-align:left}
+.hero-preview-label{display:block;color:var(--purple);font-size:12px;font-weight:700}
+.hero-preview-title{display:block;font-size:16px;font-weight:700;margin:2px 0 6px}
+.hero-preview audio{display:block;width:100%;max-width:100%;height:38px}
+@media(max-width:820px){.hero-action-group{justify-content:center}.hero-action-group .actions{align-items:center}.hero-preview{flex:0 1 365px}}
+@media(max-width:570px){.hero-action-group{flex-direction:column;align-items:stretch}.hero-preview{flex:none;width:100%;margin-inline:auto}}
 </style>
 </head>
 <body>
@@ -45,7 +54,7 @@
 <div class="christmas-top-banner" role="region" aria-label="Christmas song gift offer" style="background:#164b38;color:#fff;text-align:center;padding:14px 16px;font-size:clamp(14px,3.5vw,18px);line-height:1.6;font-weight:600">🎄 Give a Gift They’ll Never Forget! 🎁 Personalized Christmas Songs — Just $24.99! <a href="/christmas-songs.html" style="color:#fff;text-decoration:underline;white-space:nowrap;margin-left:8px">See Christmas Gifts →</a></div>
 <main id="top">
 <section class="hero">
- <div class="hero-copy"><div class="eyebrow">STORY TO SONG • PERSONALIZED SONGS</div><h1>Your story turned into<br><span>a personalized song.</span></h1><p><strong>Limited-time offer: $24.99</strong><br>Delivered within 24 hours<br>After payment and submission of your story, we’ll turn your favorite memories into a song made just for you. Perfect for birthdays, weddings, anniversaries, memorials, and meaningful gifts.</p><div class="actions"><a href="#order" class="pill">Create My Song →</a><a href="sample.html" class="text-link">▶ Listen to Song Examples</a></div><figure class="customer-review" aria-label="Customer review">
+ <div class="hero-copy"><div class="eyebrow">STORY TO SONG • PERSONALIZED SONGS</div><h1>Your story turned into<br><span>a personalized song.</span></h1><p><strong>Limited-time offer: $24.99</strong><br>Delivered within 24 hours<br>After payment and submission of your story, we’ll turn your favorite memories into a song made just for you. Perfect for birthdays, weddings, anniversaries, memorials, and meaningful gifts.</p><div class="hero-action-group"><div class="actions"><a href="#order" class="pill">Create My Song →</a><a href="sample.html" class="text-link">▶ Listen to Song Examples</a></div><div class="hero-preview"><span class="hero-preview-label">A REAL FAMILY STORY, TURNED INTO A SONG • 16 SEC</span><span class="hero-preview-title">Santa Wants a Steak</span><audio controls preload="none" aria-label="Play the 16-second Santa Wants a Steak preview"><source src="/santa-wants-a-steak-preview.mp3" type="audio/mpeg"><a href="/santa-wants-a-steak-preview.mp3">Listen to the preview</a></audio></div></div><figure class="customer-review" aria-label="Customer review">
   <blockquote><p>“Sent a quick list of memories for my parents' anniversary, got an acoustic country song the next morning, and it made my mom cry.”</p></blockquote>
   <figcaption>— Megan T., Nashville, TN</figcaption>
 </figure><div class="trust"><span>♥ Made with care</span><span>♫ Personalized to you</span><span>★ A keepsake forever</span></div></div>
